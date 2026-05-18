@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ricardo Villegas | Product Design Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono for engineering feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Blueprint background grid effect */
+    .blueprint-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+        linear-gradient(to right, rgba(99, 102, 241, 0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+      background-position: center center;
+    }
+    .blueprint-grid-dark {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(99, 102, 241, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+      background-position: center center;
+    }
+    /* Smooth custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.05);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.3);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.5);
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen selection:bg-indigo-500 selection:text-white transition-colors duration-300">
+
+  <!-- React & Babel CDNs -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // Portfolio Data
+    const productsData = [
+      {
+        id: "p40170",
+        title: "P40170 – Engine Lube Filter",
+        category: "filtration",
+        brand: "Baldwin Filters",
+        brandLogo: "red",
+        role: "Product Design Engineer",
+        target: "Aftermarket replacement for JCB 334V6243 (JCB Loader)",
+        releaseDate: "May 2026",
+        website: "https://ph.baldwinfilters.com/baldwin/en/product/baldwin-lube-oil-filter-elements/p40170",
+        highlights: [
+          "100% new design with new components.",
+          "Spearheaded the development of a 2-piece plastic welded endcap.",
+          "Validated the use of a new rubber compound for the O-rings.",
+          "Exceeds OEM-recommended filtration efficiency and service life."
+        ],
+        specs: {
+          "Material": "Nylon Caps & Premium Cellulose Media",
+          "Sealing Compound": "NBR Custom Formulation",
+          "Manufacturing Methods": "Injection Molding & Ultrasonic Welding",
+          "Target Vehicle Class": "Heavy-Duty Construction (JCB Loaders)"
+        },
+        svgType: "cartridge"
+      },
+      {
+        id: "b40168",
+        title: "B40168 – Lube Spin-On Filter",
+        category: "filtration",
+        brand: "Baldwin Filters",
+        brandLogo: "red",
+        role: "Product Design Engineer",
+        target: "First-to-Aftermarket replacement for John Deere DZ118286",
+        releaseDate: "May 2025",
+        website: "https://ph.baldwinfilters.com/baldwin/en/product/baldwin-spin-on-lube-filters/b40168",
+        highlights: [
+          "Captured critical first-to-aftermarket competitive advantage by engineering a drop-in high-performance replacement.",
+          "Leveraged production-ready internal components to accelerate the development timeline.",
+          "Designed a heavy-duty baseplate to meet application requirements.",
+          "Exceeds OE performance for efficiency, dust-holding capacity, flow vs. restriction, and burst."
+        ],
+        specs: {
+          "Construction": "Internal cellulose element. Steel canister and baseplate. NBR rubber seal",
+          "Bypass Valve": "30-PSI Integrated Steel Spring",
+          "Target Vehicle Class": "John Deere Equipment"
+        },
+        svgType: "spinon_b"
+      },
+      {
+        id: "bt23641",
+        title: "BT23641 – Power Steering Filter",
+        category: "filtration",
+        brand: "Baldwin Filters",
+        brandLogo: "red",
+        role: "Product Design Engineer",
+        target: "Aftermarket replacement for Paccar J37-1007",
+        releaseDate: "February 2025",
+        website: "https://ph.baldwinfilters.com/baldwin/en/product/baldwin-power-steering-filters/bt23641",
+        highlights: [
+          "Developed a cost-efficient replacement solution per customer request.",
+          "Developed an ultra-durable spin-on filter for severe-duty, long-haul hydraulic systems."
+        ],
+        specs: {
+          "Construction": "Internal cellulose element. Steel canister and baseplate. NBR rubber seal",
+          "Target Vehicle Class": "Paccar Heavy-Duty Power Steering Systems for On-the-Road Semi-Trailers"
+        },
+        svgType: "spinon_bt"
+      },
+      {
+        id: "aspirator-modular",
+        title: "Modular Aspirator System",
+        category: "industrial",
+        brand: "EBM Manufacturing, Inc.",
+        brandLogo: "blue",
+        role: "Lead Designer",
+        target: "Redesign of Legacy Aspirator System",
+        releaseDate: "Production Active",
+        website: "https://ebmmanufacturing.com/aspirator/",
+        highlights: [
+          "Redesigned a legacy integrated hopper/aspirator system into an adaptable modular configuration.",
+          "Consolidated repetitive 'like' designs by standardizing the aspirator into 4 simple models.",
+          "The new design allowed the aspirator to be sold as a standalone component or paired with the Gentle Roll using custom hoppers."
+        ],
+        specs: {
+          "Legacy Design": "Single-unit hopper & aspirator (Gentle Roll use only)",
+          "Modular Design": "Decoupled structures with standard mechanical interfaces",
+          "Compatibility": "Universal (Standalone, Gentle Roll, or custom systems)"
+        },
+        svgType: "modular_aspirator"
+      },
+      {
+        id: "aspirator-controls",
+        title: "Aspirator Repose Plate Controls",
+        category: "industrial",
+        brand: "EBM Manufacturing, Inc.",
+        brandLogo: "blue",
+        role: "Lead Designer",
+        target: "Ergonomic & Operational Upgrade for Plate Adjustments",
+        releaseDate: "Production Active",
+        website: "https://ebmmanufacturing.com/wp-content/uploads/2023/09/aspirator-ebmmfg.jpg",
+        highlights: [
+          "Developed an intuitive 'Twist & Set' adjustment lever system that eliminates the necessity for tools.",
+          "Sheet metal construction"
+        ],
+        specs: {
+          "Legacy Controls": "Nut-and-bolt hardware requiring manual wrenches",
+          "New Controls": "Tool-less 'Twist & Set' positive locking arm",
+          "Calibration Time": "Reduced adjustment time from minutes to seconds"
+        },
+        svgType: "plate_controls"
+      }
+    ];
+
+    function App() {
+      const [filter, setFilter] = useState("all");
+      const [viewMode, setViewMode] = useState("grid"); // "grid" or "slides"
+      const [slideIndex, setSlideIndex] = useState(0);
+      const [theme, setTheme] = useState("dark"); // Defaulting to refined dark mode interface
+      const [selectedProduct, setSelectedProduct] = useState(null);
+
+      useEffect(() => {
+        // Initialize Lucide icons on state render
+        if (typeof lucide !== 'undefined') {
+          lucide.createIcons();
+        }
+      }, [filter, viewMode, slideIndex, theme, selectedProduct]);
+
+      const filteredProducts = filter === "all" 
+        ? productsData 
+        : productsData.filter(p => p.category === filter);
+
+      const nextSlide = () => {
+        setSlideIndex((prev) => (prev + 1) % filteredProducts.length);
+      };
+
+      const prevSlide = () => {
+        setSlideIndex((prev) => (prev - 1 + filteredProducts.length) % filteredProducts.length);
+      };
+
+      // Custom high-tech SVG generator representing the technical nature of each product
+      const renderProductSchematic = (type, active = false) => {
+        const strokeColor = theme === "blueprint" ? "#22d3ee" : "#818cf8";
+        const accentColor = "#f43f5e"; // Red accent
+        
+        switch (type) {
+          case "cartridge":
+            return (
+              <svg viewBox="0 0 400 400" className="w-full h-full max-h-80 mx-auto">
+                {/* Outer grid */}
+                <rect x="10" y="10" width="380" height="380" rx="10" fill="rgba(15,23,42,0.4)" stroke={strokeColor} strokeWidth="1" strokeDasharray="5 5" />
+                
+                {/* Dimensions */}
+                <line x1="30" y1="50" x2="30" y2="350" stroke={strokeColor} strokeWidth="1" strokeDasharray="2 2" />
+                <line x1="25" y1="50" x2="35" y2="50" stroke={strokeColor} strokeWidth="1" />
+                <line x1="25" y1="350" x2="35" y2="350" stroke={strokeColor} strokeWidth="1" />
+                <text x="18" y="200" fill={strokeColor} fontSize="10" className="mono transform -rotate-90 origin-center text-xs">H: 300mm</text>
+
+                {/* Filter Cap Top */}
+                <rect x="130" y="50" width="140" height="30" rx="6" fill="#1e293b" stroke={strokeColor} strokeWidth="3" />
+                <path d="M160 50 L160 35 M240 50 L240 35" stroke={strokeColor} strokeWidth="3" fill="none" />
+                <rect x="180" y="30" width="40" height="10" fill="#0f172a" stroke={strokeColor} strokeWidth="2" />
+                
+                {/* Pleated Body */}
+                <g>
+                  {/* Background plate */}
+                  <rect x="140" y="80" width="120" height="240" fill="#fbbf24" fillOpacity="0.85" stroke={strokeColor} strokeWidth="2" />
+                  {/* Vertical pleat lines */}
+                  {Array.from({ length: 15 }).map((_, i) => (
+                    <line key={i} x1={148 + i * 8} y1="80" x2={148 + i * 8} y2="320" stroke="#78350f" strokeWidth="2" />
+                  ))}
+                </g>
+
+                {/* Bottom Cap */}
+                <rect x="130" y="320" width="140" height="30" rx="6" fill="#1e293b" stroke={strokeColor} strokeWidth="3" />
+
+                {/* O-Rings (Separated & Validated) */}
+                <g transform="translate(40, 20)">
+                  <circle cx="270" cy="310" r="15" fill="none" stroke={accentColor} strokeWidth="4" />
+                  <ellipse cx="270" cy="310" rx="15" ry="4" fill="none" stroke={accentColor} strokeWidth="2" />
+                  <text x="250" y="340" fill={accentColor} fontSize="9" className="mono">O-RING A</text>
+
+                  <circle cx="315" cy="305" r="22" fill="none" stroke={accentColor} strokeWidth="5" />
+                  <ellipse cx="315" cy="305" rx="22" ry="5" fill="none" stroke={accentColor} strokeWidth="2" />
+                  <text x="295" y="340" fill={accentColor} fontSize="9" className="mono">O-RING B</text>
+                </g>
+
+                {/* Annotation Hotspots */}
+                <circle cx="200" cy="40" r="6" fill={accentColor} className="animate-pulse" />
+                <line x1="200" y1="40" x2="330" y2="60" stroke={accentColor} strokeWidth="1" />
+                <text x="335" y="64" fill={accentColor} fontSize="10" className="mono font-bold">Ultrasonic Cap Weld</text>
+
+                <circle cx="200" cy="200" r="6" fill={strokeColor} className="animate-pulse" />
+                <line x1="200" y1="200" x2="70" y2="180" stroke={strokeColor} strokeWidth="1" />
+                <text x="75" y="174" fill={strokeColor} fontSize="10" className="mono font-bold">Polymeric Pleats</text>
+              </svg>
+            );
+
+          case "spinon_b":
+          case "spinon_bt":
+            const isHeavyDuty = type === "spinon_bt";
+            return (
+              <svg viewBox="0 0 400 400" className="w-full h-full max-h-80 mx-auto">
+                {/* Outer grid */}
+                <rect x="10" y="10" width="380" height="380" rx="10" fill="rgba(15,23,42,0.4)" stroke={strokeColor} strokeWidth="1" strokeDasharray="5 5" />
+
+                {/* Dimension Guides */}
+                <line x1="40" y1="120" x2="40" y2="350" stroke={strokeColor} strokeWidth="1" strokeDasharray="2 2" />
+                <line x1="35" y1="120" x2="45" y2="120" stroke={strokeColor} strokeWidth="1" />
+                <line x1="35" y1="350" x2="45" y2="350" stroke={strokeColor} strokeWidth="1" />
+                <text x="26" y="240" fill={strokeColor} fontSize="10" className="mono transform -rotate-90 origin-center text-xs">OD: 120mm</text>
+
+                {/* Spin on main red body */}
+                <path d="M120 120 C120 100, 280 100, 280 120 L280 340 C280 345, 275 350, 270 350 L130 350 C125 350, 120 345, 120 340 Z" fill="#dc2626" stroke={strokeColor} strokeWidth="3" />
+                
+                {/* Highlight Sheen */}
+                <path d="M135 125 Q170 120 200 125 L200 340 L135 340 Z" fill="white" fillOpacity="0.08" />
+                
+                {/* Logo and text representation */}
+                <rect x="140" y="150" width="120" height="50" fill="#1e293b" rx="4" stroke={strokeColor} strokeWidth="1" />
+                <text x="148" y="172" fill="#ef4444" fontSize="12" className="mono font-bold">BALDWIN</text>
+                <text x="148" y="190" fill="white" fontSize="11" className="mono">{isHeavyDuty ? "BT23641" : "B40168"}</text>
+
+                {/* Heavy duty reinforcement indicator for BT23641 */}
+                {isHeavyDuty ? (
+                  <g>
+                    {/* Reinforcement bracket visual */}
+                    <path d="M120 310 L280 310" stroke="#f43f5e" strokeWidth="4" />
+                    <text x="145" y="325" fill="#f43f5e" fontSize="9" className="mono font-bold">HD BASE REINFORCED</text>
+                    <circle cx="200" cy="310" r="5" fill="#f43f5e" className="animate-pulse" />
+                  </g>
+                ) : (
+                  <g>
+                    <path d="M120 330 L280 330" stroke="#10b981" strokeWidth="2" />
+                    <text x="145" y="342" fill="#10b981" fontSize="9" className="mono font-bold">FIRST-TO-MARKET FIT</text>
+                  </g>
+                )}
+
+                {/* Gasket details underneath showing top of threads */}
+                <ellipse cx="200" cy="350" rx="60" ry="12" fill="#1e293b" stroke={strokeColor} strokeWidth="2" />
+                <ellipse cx="200" cy="350" rx="40" ry="8" fill="#0f172a" stroke={accentColor} strokeWidth="2" />
+
+                {/* Annotation lines */}
+                <circle cx="200" cy="350" r="5" fill={accentColor} className="animate-pulse" />
+                <line x1="200" y1="350" x2="310" y2="370" stroke={accentColor} strokeWidth="1" />
+                <text x="315" y="374" fill={accentColor} fontSize="10" className="mono font-bold">Thread Profile M30</text>
+              </svg>
+            );
+
+          case "modular_aspirator":
+            return (
+              <svg viewBox="0 0 400 400" className="w-full h-full max-h-80 mx-auto">
+                <rect x="10" y="10" width="380" height="380" rx="10" fill="rgba(15,23,42,0.4)" stroke={strokeColor} strokeWidth="1" strokeDasharray="5 5" />
+
+                {/* Modular line separator */}
+                <line x1="50" y1="210" x2="350" y2="210" stroke={accentColor} strokeWidth="2" strokeDasharray="6 4" />
+                <text x="260" y="200" fill={accentColor} fontSize="10" className="mono font-bold">DECOUPLING INTERFACE</text>
+
+                {/* Upper Modular Section - The Hopper */}
+                <g opacity="0.8">
+                  <path d="M80 50 L320 50 L260 200 L140 200 Z" fill="#334155" stroke={strokeColor} strokeWidth="2" />
+                  <text x="165" y="110" fill="#cbd5e1" fontSize="12" className="mono font-bold">CUSTOM HOPPER</text>
+                </g>
+
+                {/* Lower Modular Section - Standard Aspirator */}
+                <g>
+                  <rect x="110" y="220" width="180" height="120" rx="8" fill="#1e293b" stroke={strokeColor} strokeWidth="3" />
+                  {/* Viewer window */}
+                  <circle cx="200" cy="280" r="30" fill="#0f172a" stroke={strokeColor} strokeWidth="2" />
+                  <line x1="170" y1="280" x2="230" y2="280" stroke={strokeColor} strokeWidth="1" />
+                  <line x1="200" y1="250" x2="200" y2="310" stroke={strokeColor} strokeWidth="1" />
+                  
+                  {/* Air intake / exhaust nozzles */}
+                  <rect x="70" y="260" width="40" height="40" rx="4" fill="#334155" stroke={strokeColor} strokeWidth="2" />
+                  <path d="M50 280 L70 270 L70 290 Z" fill={strokeColor} />
+
+                  <rect x="290" y="260" width="40" height="40" rx="4" fill="#334155" stroke={strokeColor} strokeWidth="2" />
+                  <path d="M350 280 L330 270 L330 290 Z" fill={strokeColor} />
+
+                  <text x="135" y="325" fill="#10b981" fontSize="10" className="mono font-bold">STANDARDIZED CORE</text>
+                </g>
+
+                {/* Info Overlay */}
+                <rect x="120" y="355" width="160" height="18" rx="4" fill="#10b981" fillOpacity="0.1" />
+                <text x="130" y="368" fill="#10b981" fontSize="9" className="mono text-center">Fits standalone & system rigs</text>
+              </svg>
+            );
+
+          case "plate_controls":
+            return (
+              <svg viewBox="0 0 400 400" className="w-full h-full max-h-80 mx-auto">
+                {/* Outer grid */}
+                <rect x="10" y="10" width="380" height="380" rx="10" fill="rgba(15,23,42,0.4)" stroke={strokeColor} strokeWidth="1" strokeDasharray="5 5" />
+
+                {/* Adjustment Arc Scale */}
+                <path d="M100 280 A 120 120 0 0 1 300 280" fill="none" stroke={strokeColor} strokeWidth="4" />
+                {/* Calibration notches */}
+                {Array.from({ length: 9 }).map((_, i) => {
+                  const angle = (i * 22.5) * Math.PI / 180;
+                  const x1 = 200 - Math.cos(angle) * 115;
+                  const y1 = 280 - Math.sin(angle) * 115;
+                  const x2 = 200 - Math.cos(angle) * 125;
+                  const y2 = 280 - Math.sin(angle) * 125;
+                  return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={strokeColor} strokeWidth="2" />;
+                })}
+
+                {/* Control lever center node */}
+                <circle cx="200" cy="280" r="35" fill="#1e293b" stroke={strokeColor} strokeWidth="3" />
+                <circle cx="200" cy="280" r="10" fill="#0f172a" stroke={accentColor} strokeWidth="2" />
+
+                {/* Handle lever */}
+                <g transform="rotate(-30, 200, 280)">
+                  <rect x="192" y="100" width="16" height="150" rx="6" fill="#475569" stroke={strokeColor} strokeWidth="2" />
+                  
+                  {/* Twist-and-Set Knob at top */}
+                  <rect x="180" y="70" width="40" height="30" rx="8" fill="#1e293b" stroke={accentColor} strokeWidth="3" />
+                  <path d="M190 85 L210 85" stroke={accentColor} strokeWidth="3" />
+                  <path d="M200 75 L200 95" stroke={accentColor} strokeWidth="3" />
+                  
+                  <text x="230" y="90" fill={accentColor} fontSize="9" className="mono font-bold transform rotate-30 origin-left">TWIST TO LOCK</text>
+                </g>
+
+                {/* Indicator info */}
+                <text x="135" y="320" fill="#cbd5e1" fontSize="12" className="mono font-bold">PLATE POSITION INDEX</text>
+                <text x="150" y="340" fill={strokeColor} fontSize="10" className="mono">Tool-less calibration arm</text>
+              </svg>
+            );
+          default:
+            return null;
+        }
+      };
+
+      return (
+        <div className={`min-h-screen pb-20 transition-colors duration-300 bg-slate-950 text-slate-100`}>
+          
+          {/* TOP NOTIFICATION HEADER BAR */}
+          <div className="bg-indigo-950/80 border-b border-indigo-500/30 text-indigo-200 py-2.5 px-4 text-center text-xs md:text-sm font-medium flex items-center justify-center gap-2">
+            <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <strong>Status:</strong> Active & open to Product Design & Mechanical Engineering opportunities.
+          </div>
+
+          {/* MASTER HEADER / BIO PORTION */}
+          <header className="max-w-7xl mx-auto px-6 pt-12 pb-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-slate-800">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest text-indigo-500 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+                  Engineering Portfolio
+                </span>
+                <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mt-3">
+                  Ricardo Villegas
+                </h1>
+                <p className="text-lg md:text-xl text-slate-400 mt-2 font-light">
+                  Product Design Engineer <span className="text-indigo-400">|</span> Mechanical Engineer
+                </p>
+                <div className="flex flex-wrap gap-4 mt-4 text-xs md:text-sm text-slate-400">
+                  <span className="flex items-center gap-1.5"><i data-lucide="map-pin" className="w-4 h-4 text-indigo-400"></i> Kearney, NE</span>
+                  <span className="flex items-center gap-1.5"><i data-lucide="shield-check" className="w-4 h-4 text-indigo-400"></i> Design and Manufacturing</span>
+                  <span className="flex items-center gap-1.5"><i data-lucide="settings" className="w-4 h-4 text-indigo-400"></i> Heavy Machinery & Filtration</span>
+                </div>
+                
+                {/* RECRUITER NETWORKING LINKS */}
+                <div className="flex flex-wrap gap-2.5 mt-5">
+                  <a 
+                    href="https://www.linkedin.com/in/ricardo-villegas-martinez-870523150/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-300 hover:text-white hover:border-indigo-500/50 transition-all duration-200"
+                  >
+                    <i data-lucide="linkedin" className="w-3.5 h-3.5 text-[#0a66c2]"></i> Ricardo Villegas Martinez | LinkedIn
+                  </a>
+                  <a 
+                    href="https://www.baldwinfilters.com" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-300 hover:text-white hover:border-indigo-500/50 transition-all duration-200"
+                  >
+                    <i data-lucide="globe" className="w-3.5 h-3.5 text-emerald-400"></i> Baldwin Filters
+                  </a>
+                  <a 
+                    href="https://www.ebmmanufacturing.com" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-300 hover:text-white hover:border-indigo-500/50 transition-all duration-200"
+                  >
+                    <i data-lucide="globe" className="w-3.5 h-3.5 text-blue-400"></i> EBM Manufacturing
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* QUICK STATS PANEL */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+              <div className="bg-slate-900/50 p-4 rounded-xl border border-slate-800">
+                <span className="text-slate-500 text-xs uppercase font-semibold block">Primary Industries</span>
+                <span className="text-xl font-bold text-slate-100 block mt-1">Filtration, Agriculture, Manufacturing & Industrial</span>
+              </div>
+              <div className="bg-slate-900/50 p-4 rounded-xl border border-slate-800">
+                <span className="text-slate-500 text-xs uppercase font-semibold block">Key Software</span>
+                <span className="text-xl font-bold text-slate-100 block mt-1">SolidWorks, Solid Edge, AutoCAD, Agile</span>
+              </div>
+              <div className="bg-slate-900/50 p-4 rounded-xl border border-slate-800">
+                <span className="text-slate-500 text-xs uppercase font-semibold block">Certifications</span>
+                <span className="text-xl font-bold text-slate-100 block mt-1">SolidWorks Associate, Zero-Defects, Lean Principles, OSHA</span>
+              </div>
+            </div>
+          </header>
+
+          {/* MAIN PORTFOLIO CONTROLLER */}
+          <main className="max-w-7xl mx-auto px-6 mt-6">
+            
+            {/* SEARCH, CATEGORY FILTERS, AND VIEW TOGGLE */}
+            <div className="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 flex flex-col md:flex-row gap-4 items-center justify-between mb-8">
+              {/* Category buttons */}
+              <div className="flex flex-wrap gap-2 w-full md:w-auto">
+                <button 
+                  onClick={() => { setFilter("all"); setSlideIndex(0); }}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold tracking-wider uppercase transition-all ${filter === 'all' ? 'bg-indigo-600 text-white' : 'bg-slate-850 text-slate-400 hover:text-slate-200'}`}
+                >
+                  All Products
+                </button>
+                <button 
+                  onClick={() => { setFilter("filtration"); setSlideIndex(0); }}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold tracking-wider uppercase transition-all ${filter === 'filtration' ? 'bg-indigo-600 text-white' : 'bg-slate-850 text-slate-400 hover:text-slate-200'}`}
+                >
+                  Heavy-Duty Filtration
+                </button>
+                <button 
+                  onClick={() => { setFilter("industrial"); setSlideIndex(0); }}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold tracking-wider uppercase transition-all ${filter === 'industrial' ? 'bg-indigo-600 text-white' : 'bg-slate-850 text-slate-400 hover:text-slate-200'}`}
+                >
+                  Bespoke Manufacturing
+                </button>
+              </div>
+
+              {/* View Selector buttons */}
+              <div className="flex items-center gap-2 self-end md:self-auto">
+                <span className="text-xs text-slate-500 font-bold uppercase mr-2">Layout:</span>
+                <button 
+                  onClick={() => setViewMode("grid")}
+                  className={`p-2.5 rounded-lg border transition-all ${viewMode === 'grid' ? 'border-indigo-500/50 bg-indigo-500/10 text-indigo-400' : 'border-slate-800 text-slate-500'}`}
+                  title="Grid System"
+                >
+                  <i data-lucide="grid" className="w-5 h-5"></i>
+                </button>
+                <button 
+                  onClick={() => setViewMode("slides")}
+                  className={`p-2.5 rounded-lg border transition-all ${viewMode === 'slides' ? 'border-indigo-500/50 bg-indigo-500/10 text-indigo-400' : 'border-slate-800 text-slate-500'}`}
+                  title="Slideshow Deck"
+                >
+                  <i data-lucide="presentation" className="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+
+            {/* VIEW RENDERERS */}
+            {viewMode === "grid" ? (
+              
+              /* GRID RENDERER */
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {filteredProducts.map((p) => (
+                  <div 
+                    key={p.id} 
+                    className="bg-slate-900/60 rounded-3xl border border-slate-800 hover:border-indigo-500/30 transition-all duration-300 overflow-hidden flex flex-col h-full group hover:shadow-2xl hover:shadow-indigo-500/5"
+                  >
+                    {/* Top banner / schematic wrapper */}
+                    <div className="p-6 bg-slate-950/40 border-b border-slate-800/60 relative flex items-center justify-center">
+                      <div className="absolute top-4 left-4 z-10 flex gap-2">
+                        <span className={`px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase ${p.category === 'filtration' ? 'bg-red-500/15 text-red-400 border border-red-500/20' : 'bg-blue-500/15 text-blue-400 border border-blue-500/20'}`}>
+                          {p.brand}
+                        </span>
+                      </div>
+                      <div className="absolute top-4 right-4 z-10">
+                        <span className="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-[10px] font-bold tracking-widest uppercase">
+                          {p.releaseDate}
+                        </span>
+                      </div>
+
+                      {/* Schematic Representation */}
+                      <div className="w-full">
+                        {renderProductSchematic(p.svgType)}
+                      </div>
+                    </div>
+
+                    {/* Description Area */}
+                    <div className="p-6 md:p-8 flex-grow flex flex-col justify-between">
+                      <div>
+                        <h3 className="text-xl md:text-2xl font-bold tracking-tight text-white group-hover:text-indigo-400 transition-colors">
+                          {p.title}
+                        </h3>
+                        <p className="text-sm text-indigo-300 font-semibold mt-2 flex items-center gap-1.5">
+                          <i data-lucide="target" className="w-4 h-4"></i> {p.target}
+                        </p>
+
+                        <div className="mt-6">
+                          <span className="text-xs font-bold tracking-wider uppercase text-slate-500 block mb-3">Key Innovations & Contributions:</span>
+                          <ul className="space-y-3.5 text-sm md:text-base text-slate-300">
+                            {p.highlights.map((h, index) => (
+                              <li key={index} className="flex items-start gap-2">
+                                <span className="inline-flex h-1.5 w-1.5 rounded-full bg-indigo-500 mt-2 flex-shrink-0"></span>
+                                <span>{h}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+
+                      {/* Bottom Parameters Trigger */}
+                      <div className="mt-8 pt-6 border-t border-slate-800 flex flex-wrap gap-2 justify-between items-center">
+                        <div className="text-xs text-slate-500">
+                          Role: <span className="text-slate-300 font-semibold">{p.role}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          {p.website && (
+                            <a 
+                              href={p.website} 
+                              target="_blank" 
+                              rel="noopener noreferrer" 
+                              className="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-400 hover:text-indigo-400 transition-all text-xs font-bold flex items-center gap-1.5 border border-slate-700/60 hover:border-indigo-500/30"
+                              title="Visit Product Web Page"
+                            >
+                              <i data-lucide="external-link" className="w-3.5 h-3.5 text-indigo-400"></i>
+                              <span>Product Web Page</span>
+                            </a>
+                          )}
+                          <button 
+                            onClick={() => setSelectedProduct(p)}
+                            className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-indigo-600 hover:text-white transition-all text-xs font-semibold uppercase flex items-center gap-1.5"
+                          >
+                            <i data-lucide="info" className="w-4 h-4"></i> View Specifications
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+            ) : (
+
+              /* SLIDESHOW DECK RENDERER */
+              <div className="bg-slate-900/40 rounded-3xl border border-slate-800 overflow-hidden relative shadow-2xl shadow-slate-950">
+                {filteredProducts.length > 0 ? (
+                  <div>
+                    {/* Upper control helper bar */}
+                    <div className="bg-slate-950/80 px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+                      <span className="text-xs font-bold tracking-widest text-slate-500 uppercase">
+                        SLIDE {slideIndex + 1} OF {filteredProducts.length}
+                      </span>
+                      <span className="text-xs text-indigo-400 uppercase font-bold tracking-widest">
+                        {filteredProducts[slideIndex].brand}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 min-h-[500px]">
+                      
+                      {/* Left: Graphic Viewport */}
+                      <div className="lg:col-span-5 bg-slate-950/60 p-8 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-800">
+                        <div className="w-full">
+                          {renderProductSchematic(filteredProducts[slideIndex].svgType)}
+                        </div>
+                      </div>
+
+                      {/* Right: Technical Project Details */}
+                      <div className="lg:col-span-7 p-8 md:p-12 flex flex-col justify-between">
+                        <div>
+                          <div className="flex justify-between items-start flex-wrap gap-2 mb-4">
+                            <span className="px-3 py-1 bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 rounded-full text-[10px] font-bold tracking-widest uppercase">
+                              {filteredProducts[slideIndex].role}
+                            </span>
+                            <span className="px-3 py-1 bg-slate-800 text-slate-400 rounded-full text-[10px] font-bold tracking-widest uppercase">
+                              Released: {filteredProducts[slideIndex].releaseDate}
+                            </span>
+                          </div>
+
+                          <h2 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+                            {filteredProducts[slideIndex].title}
+                          </h2>
+                          <p className="text-indigo-400 font-bold mt-2 flex items-center gap-2">
+                            <i data-lucide="target" className="w-5 h-5 text-indigo-500"></i> {filteredProducts[slideIndex].target}
+                          </p>
+
+                          <div className="mt-8">
+                            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Core Accomplishments & Innovation:</h4>
+                            <ul className="space-y-4 text-slate-300">
+                              {filteredProducts[slideIndex].highlights.map((h, i) => (
+                                <li key={i} className="flex items-start gap-3">
+                                  <i data-lucide="check-circle-2" className="w-5 h-5 text-indigo-500 mt-0.5 flex-shrink-0"></i>
+                                  <span className="text-sm md:text-base leading-relaxed">{h}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+
+                        {/* Navigation Actions */}
+                        <div className="mt-12 pt-8 border-t border-slate-800 flex items-center justify-between gap-4">
+                          <button 
+                            onClick={prevSlide}
+                            className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 transition-all text-xs font-bold uppercase flex items-center gap-2"
+                          >
+                            <i data-lucide="arrow-left" className="w-4 h-4"></i> Previous
+                          </button>
+                          
+                          <div className="flex items-center gap-3">
+                            {filteredProducts[slideIndex].website && (
+                              <a 
+                                href={filteredProducts[slideIndex].website} 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                className="px-4 py-3 rounded-xl bg-slate-800 text-slate-400 hover:text-indigo-400 transition-all text-xs font-bold uppercase flex items-center gap-2 border border-slate-700/60"
+                              >
+                                <i data-lucide="external-link" className="w-4 h-4"></i> Product Web Page
+                              </a>
+                            )}
+                            <button 
+                              onClick={() => setSelectedProduct(filteredProducts[slideIndex])}
+                              className="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition-all text-xs font-bold uppercase flex items-center gap-2"
+                            >
+                              <i data-lucide="file-text" className="w-4 h-4"></i> View Full Specifications
+                            </button>
+                          </div>
+
+                          <button 
+                            onClick={nextSlide}
+                            className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 transition-all text-xs font-bold uppercase flex items-center gap-2"
+                          >
+                            Next <i data-lucide="arrow-right" className="w-4 h-4"></i>
+                          </button>
+                        </div>
+
+                      </div>
+
+                    </div>
+                  </div>
+                ) : (
+                  <div className="p-12 text-center text-slate-400">
+                    No products found matching this filter.
+                  </div>
+                )}
+              </div>
+
+            )}
+
+          </main>
+
+          {/* SPECIFICATION OVERLAY / DETAILS MODAL */}
+          {selectedProduct && (
+            <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+              <div className="bg-slate-900 border border-indigo-500/30 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl shadow-indigo-500/10">
+                
+                {/* Modal Header */}
+                <div className="p-6 md:p-8 border-b border-slate-800 flex justify-between items-start">
+                  <div>
+                    <span className="text-[10px] font-bold tracking-widest uppercase text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md border border-indigo-500/20 block w-max mb-2">
+                      {selectedProduct.brand}
+                    </span>
+                    <h3 className="text-xl md:text-2xl font-bold text-white">
+                      {selectedProduct.title}
+                    </h3>
+                  </div>
+                  <button 
+                    onClick={() => setSelectedProduct(null)}
+                    className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-100 transition-colors"
+                  >
+                    <i data-lucide="x" className="w-6 h-6"></i>
+                  </button>
+                </div>
+
+                {/* Modal Body */}
+                <div className="p-6 md:p-8">
+                  <h4 className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4">
+                    Engineering Specs & Metadata
+                  </h4>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {Object.entries(selectedProduct.specs).map(([key, val]) => (
+                      <div key={key} className="bg-slate-950/40 p-4 rounded-xl border border-slate-800/60">
+                        <span className="text-[10px] font-bold uppercase text-indigo-400/80 block">
+                          {key}
+                        </span>
+                        <span className="text-sm text-slate-200 font-medium block mt-1">
+                          {val}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-8 p-4 bg-slate-950/40 rounded-xl border border-slate-800/60">
+                    <span className="text-[10px] font-bold uppercase text-slate-500 block mb-2">
+                      Project Release Date
+                    </span>
+                    <span className="text-sm text-slate-300 font-semibold flex items-center gap-2">
+                      <i data-lucide="calendar" className="w-4 h-4 text-indigo-400"></i> {selectedProduct.releaseDate}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Modal Footer */}
+                <div className="p-6 border-t border-slate-800 flex justify-between items-center">
+                  <div>
+                    {selectedProduct.website && (
+                      <a 
+                        href={selectedProduct.website} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="px-4 py-2 bg-slate-800 text-slate-300 hover:text-white rounded-xl text-xs font-bold uppercase inline-flex items-center gap-1.5 border border-slate-700 hover:border-indigo-500/30 transition-all"
+                      >
+                        <i data-lucide="external-link" className="w-3.5 h-3.5 text-indigo-400"></i> Product Web Page
+                      </a>
+                    )}
+                  </div>
+                  <button 
+                    onClick={() => setSelectedProduct(null)}
+                    className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold tracking-wider uppercase transition-colors"
+                  >
+                    Close Specs
+                  </button>
+                </div>
+
+              </div>
+            </div>
+          )}
+
+          {/* COMPREHENSIVE COMPETENCY MATRIX / SUMMARY CARD */}
+          <section className="max-w-7xl mx-auto px-6 mt-16">
+            <div className="bg-gradient-to-r from-slate-900 to-indigo-950/50 p-8 rounded-3xl border border-indigo-500/20">
+              <h2 className="text-2xl font-bold text-white tracking-tight">
+                Engineering Competency Summary
+              </h2>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                <div className="flex gap-4">
+                  <div className="p-3 bg-indigo-500/10 rounded-2xl border border-indigo-500/20 text-indigo-400 h-12 w-12 flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="package" className="w-6 h-6"></i>
+                  </div>
+                  <div>
+                    <h4 className="text-white font-bold text-base">End-to-End Design Lifecycle</h4>
+                    <p className="text-slate-400 text-xs mt-1 leading-relaxed">
+                      Managing projects from brainstorming concepts and prototyping to validation, manufacturability review, and production release.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex gap-4">
+                  <div className="p-3 bg-indigo-500/10 rounded-2xl border border-indigo-500/20 text-indigo-400 h-12 w-12 flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="combine" className="w-6 h-6"></i>
+                  </div>
+                  <div>
+                    <h4 className="text-white font-bold text-base">Modular Design</h4>
+                    <p className="text-slate-400 text-xs mt-1 leading-relaxed">
+                      Re-engineering legacy high-variance products into unified modular units, reducing manufacturing complexity and decreasing repetitive iterations.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex gap-4">
+                  <div className="p-3 bg-indigo-500/10 rounded-2xl border border-indigo-500/20 text-indigo-400 h-12 w-12 flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="user-check" className="w-6 h-6"></i>
+                  </div>
+                  <div>
+                    <h4 className="text-white font-bold text-base">Straightforward Design</h4>
+                    <p className="text-slate-400 text-xs mt-1 leading-relaxed">
+                      Improving operator ease and machine uptime by converting clumsy and tedious tool-dependent hardware calibration joints into intuitive, quick-action mechanical systems.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* FOOTER */}
+          <footer className="max-w-7xl mx-auto px-6 mt-16 text-center text-slate-500 text-xs">
+            <p>© {new Date().getFullYear()} Ricardo Villegas. Custom Interactive Engineering Workspace.</p>
+            <p className="mt-1">Built with React, Tailwind CSS, and precision engineering principles.</p>
+          </footer>
+
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
